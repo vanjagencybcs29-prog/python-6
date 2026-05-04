@@ -1,0 +1,67 @@
+# Base Class
+class Vehicle:
+    def __init__(self, make, year, color):
+        self.make = make
+        self.year = year
+        self.color = color
+
+    def getdetails(self):
+        """Allows user to input details"""
+        self.make = input("Enter Make: ")
+        self.year = input("Enter Year: ")
+        self.color = input("Enter Color: ")
+
+    def display_info(self):
+        """Prints the make and year of the vehicle"""
+        print(f"Vehicle Info: {self.year} {self.make}, Color: {self.color}")
+
+# Child Class 1: Car
+class Car(Vehicle):
+    def __init__(self, make="", year="", color="", model="", capacity=""):
+        # Initialize parent class
+        super().__init__(make, year, color)
+        self.model = model
+        self.capacity = capacity
+
+    def GetCarDetails(self):
+        """Inputs specific car details"""
+        self.getdetails() # Call parent method
+        self.model = input("Enter Model: ")
+        self.capacity = input("Enter Capacity (Seats): ")
+
+    def Display_car(self):
+        """Displays car specific info"""
+        print(f"Car Details: {self.year} {self.make} {self.model}, "
+              f"Seats: {self.capacity}, Color: {self.color}")
+
+# Child Class 2: Bike
+class Bike(Vehicle):
+    def __init__(self, make="", year="", color="", b_type="", mileage=""):
+        # Initialize parent class
+        super().__init__(make, year, color)
+        self.b_type = b_type
+        self.mileage = mileage
+
+    def GetBikeDetails(self):
+        """Inputs specific bike details"""
+        self.getdetails() # Call parent method
+        self.b_type = input("Enter Type (e.g., Cruiser/Sports): ")
+        self.mileage = input("Enter Mileage: ")
+
+    def Display_bike(self):
+        """Displays bike specific info"""
+        print(f"Bike Details: {self.year} {self.make} {self.b_type}, "
+              f"Mileage: {self.mileage}, Color: {self.color}")
+
+# --- Example Usage ---
+print("--- Enter Car Details ---")
+my_car = Car()
+my_car.GetCarDetails()
+print("\n--- Car Output ---")
+my_car.Display_car()
+
+print("\n--- Enter Bike Details ---")
+my_bike = Bike()
+my_bike.GetBikeDetails()
+print("\n--- Bike Output ---")
+my_bike.Display_bike()
