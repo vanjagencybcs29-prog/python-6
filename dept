@@ -1,0 +1,49 @@
+class Department:
+    # Grandparent class
+    def getdeptdetails(self):
+        self.dept_id = input("Enter Department ID: ")
+        self.dept_name =                                                                input("Enter Department Name: ")
+
+    def printdept(self):
+        print("\n--- Department Details ---")
+        print(f"ID: {self.dept_id}")
+        print(f"Name: {self.dept_name}")
+
+class Course(Department):
+    # Parent class inheriting from Department
+    def getcourse(self):
+        self.code = input("Enter Course Code: ")
+        self.cname = input("Enter Course Name: ")
+        self.duration = input("Enter Duration: ")
+
+    def printcourse(self):
+        print("\n--- Course Details ---")
+        print(f"Code: {self.code}")
+        print(f"Course Name: {self.cname}")
+        print(f"Duration: {self.duration}")
+
+class Student(Course):
+    # Child class inheriting from Course
+    def getdetails(self):
+        # Collecting all info using methods from the hierarchy
+        self.getdeptdetails()
+        self.getcourse()
+        self.rollno = input("Enter Roll No: ")
+        self.sname = input("Enter Student Name: ")
+        self.mark = input("Enter Marks: ")
+
+    def printstudent(self):
+        # Displaying all info using methods from the hierarchy
+        self.printdept()
+        self.printcourse()
+        print("\n--- Student Details ---")
+        print(f"Roll No: {self.rollno}")
+        print(f"Student Name: {self.sname}")
+        print(f"Marks: {self.mark}")
+
+# Create object of the leaf class
+obj = Student()
+
+# Input and output
+obj.getdetails()
+obj.printstudent()
